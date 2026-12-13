@@ -1,0 +1,23 @@
+{
+  "output": "static/videos/teaser-sr.mp4",
+  "size": 1024,
+  "fps": 24,
+  "transition": "fade",
+  "timing": {
+    "fade_out": 0.5,
+    "fade_in": 0.5,
+    "dip": 0.95,
+    "hold_lr": 0,
+    "sweep": 5.0,
+    "hold_sr": 0
+  },
+  "labels": true,
+  "loop": true,
+  "clips": [
+    {"scene": "geosr-8", "sr_label": "TerraZoom-RAE · 0.6 m (16×)"},
+    {"scene": "fmow-1"},
+    {"scene": "geosr-3", "sr_label": "TerraZoom-RAE · 0.6 m (16×)"},
+    {"scene": "fmow-4"},
+    {"scene": "geosr-6", "sr_label": "TerraZoom-RAE · 0.6 m (16×)"}
+  ]
+}
