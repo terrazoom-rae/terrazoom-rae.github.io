@@ -5,7 +5,6 @@
 This page follows the centered publication layout, resource buttons, typography, figure presentation, PDF viewer, and interactive-comparison patterns of:
 
 - **SplatSuRe**, https://github.com/splatsure/splatsure.github.io
-- **RIDE-Splat**, https://ridesplat.github.io/
 - **Nerfies**, https://github.com/nerfies/nerfies.github.io
 
 SplatSuRe credits Nerfies as its original template, and both are offered under **Creative Commons Attribution-ShareAlike 4.0 International**. This page follows their design conventions, but its HTML, CSS and JavaScript were written for TerraZoom-RAE and do not copy their template code (no Bulma, no Nerfies markup or stylesheets). The website code and design are therefore licensed under **Creative Commons Attribution 4.0 International** (CC BY 4.0), with the credits above retained.
