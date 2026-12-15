@@ -375,8 +375,44 @@
       scaleTarget = level;
       if (scaleVideo.readyState >= 1 && !scaleVideo.seeking) scaleVideo.currentTime = levelToTime(level);
     }
-    scaleVideo.addEventListener('loadedmetadata',() => {scaleVideo.currentTime = levelToTime(scaleTarget);});
+    // iOS WebKit loads only the metadata of a video that has never played, so
+    // seeks there never produce a frame to draw. Start muted inline playback
+    // and pause it at once, which makes WebKit fetch and decode frames. If
+    // play() is refused (for example in Low Power Mode), retry on the next
+    // tap, which counts as a user gesture.
+    let scaleGestureWait = false;
+    function primeScaleVideo() {
+      if (scaleVideo.readyState >= 2) return;
+      const source = scaleVideo.currentSrc;
+      const attempt = scaleVideo.play();
+      if (!attempt) return;
+      attempt.then(() => {
+        scaleVideo.pause();
+        if (scaleVideo.currentSrc === source) scaleVideo.currentTime = levelToTime(scaleTarget);
+      },() => {
+        if (scaleVideo.currentSrc === source) primeScaleOnGesture();
+      });
+    }
+    function primeScaleOnGesture() {
+      if (scaleGestureWait) return;
+      scaleGestureWait = true;
+      const retry = () => {
+        if (!scaleGestureWait) return;
+        scaleGestureWait = false;primeScaleVideo();
+      };
+      document.addEventListener('touchend',retry,{once:true,passive:true});
+      document.addEventListener('click',retry,{once:true});
+    }
+    scaleVideo.addEventListener('loadedmetadata',() => {
+      scaleVideo.currentTime = levelToTime(scaleTarget);
+      primeScaleVideo();
+    });
+    // Once a frame is decoded, seek again so the canvases get drawn.
+    scaleVideo.addEventListener('loadeddata',() => {
+      if (!scaleVideo.seeking) scaleVideo.currentTime = levelToTime(scaleTarget);
+    });
     scaleVideo.addEventListener('seeked',() => {
+      if (scaleVideo.readyState < 2) return;  // no decoded frame yet: wait for 'loadeddata'
       const level = timeToLevel(scaleVideo.currentTime);
       if (level !== scaleTarget) {scaleVideo.currentTime = levelToTime(scaleTarget);return;}
       drawScale();showLevel(level);
