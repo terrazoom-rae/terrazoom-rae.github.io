@@ -125,6 +125,8 @@ html.pdf-open{overflow:hidden}
 @media(max-width:640px){.pdf-button span{display:none}.pdf-button{width:34px;padding:0;justify-content:center}}
 .pdf-dialog .pdf-toolbar-title img{display:block;width:22px;height:22px;max-width:none;max-height:none;margin:0;flex:none;border-radius:5px}
 .footer-links .is-pending{opacity:.45;cursor:default}
+/* A pending badge that already links somewhere stays grey but clickable. */
+.resource-link.is-pending[href],.footer-links .is-pending[href]{cursor:pointer}
 /* Paper, arXiv and code icons: Font Awesome 6.6.0 (file-pdf, github; CC BY 4.0) and Academicons 1.9.4 (arxiv; SIL OFL 1.1), as on SplatSuRe. */
 .resource-link svg.brand-icon,.footer-links svg.brand-icon{fill:currentColor;stroke:none;width:1.05em;height:1.05em}
 .footer-links svg.brand-icon{width:19px;height:19px}
